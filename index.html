@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torneig de Nadal Handbol Aleví · FC Barcelona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fcb-blue: #004D98;
+      --fcb-navy: #0a0e27;
+      --fcb-dark: #111633;
+      --fcb-card: #181f42;
+      --fcb-card-hover: #1f2854;
+      --fcb-red: #A50044;
+      --fcb-gold: #EDBB00;
+      --fcb-yellow: #ffde00;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --green: #10b981;
+      --blue-badge: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--fcb-navy);
+      background-image: 
+        radial-gradient(circle at 10% 0%, rgba(165, 0, 68, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 90% 0%, rgba(0, 77, 152, 0.35) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Barra superior blaugrana */
+    .stripes {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--fcb-blue) 0px,
+        var(--fcb-blue) 40px,
+        var(--fcb-red) 40px,
+        var(--fcb-red) 80px
+      );
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(17, 22, 51, 0.95) 0%, rgba(10, 14, 39, 0.95) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      position: sticky;
+      top: 6px;
+      z-index: 90;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .crest {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--fcb-blue) 50%, var(--fcb-red) 50%);
+      border: 2px solid var(--fcb-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--fcb-gold);
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 15px rgba(237, 187, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 span.gold {
+      color: var(--fcb-gold);
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.5; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .team-selector-wrap {
+      position: relative;
+      min-width: 240px;
+    }
+
+    .team-selector {
+      width: 100%;
+      background: var(--fcb-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--fcb-gold);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .team-selector option {
+      background: var(--fcb-dark);
+      color: var(--text-main);
+    }
+
+    .btn-action {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      background: rgba(237, 187, 0, 0.15);
+      border-color: var(--fcb-gold);
+      color: var(--fcb-gold);
+    }
+
+    .btn-action.active {
+      background: var(--fcb-gold);
+      color: var(--fcb-navy);
+      border-color: var(--fcb-gold);
+    }
+
+    /* Navegació de pestanyes */
+    .nav-tabs {
+      max-width: 1200px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--fcb-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: var(--fcb-card-hover);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--fcb-blue), var(--fcb-red));
+      color: #fff;
+      border-color: rgba(237, 187, 0, 0.6);
+      box-shadow: 0 4px 16px rgba(165, 0, 68, 0.35);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Targeta "El Meu Equip" quan es filtra */
+    .my-team-banner {
+      background: linear-gradient(135deg, rgba(0, 77, 152, 0.4) 0%, rgba(165, 0, 68, 0.4) 100%);
+      border: 2px solid var(--fcb-gold);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .my-team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .my-team-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--fcb-gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: rgba(10, 14, 39, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .stat-box .val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .stat-box .val.gold {
+      color: var(--fcb-gold);
+    }
+
+    /* Graella de Grups */
+    .groups-filter {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.active, .chip:hover {
+      background: var(--fcb-gold);
+      color: var(--fcb-navy);
+      border-color: var(--fcb-gold);
+      font-weight: 700;
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 420px) {
+      .groups-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--fcb-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .card-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding: 6px 18px;
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Taula de Classificació */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.standings {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.standings th {
+      text-align: center;
+      padding: 10px 6px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    table.standings th.team-col,
+    table.standings td.team-col {
+      text-align: left;
+      padding-left: 14px;
+    }
+
+    table.standings td {
+      text-align: center;
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.standings tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.standings tr.highlight-team {
+      background: rgba(237, 187, 0, 0.2) !important;
+      font-weight: 700;
+    }
+
+    table.standings tr:hover {
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+    }
+
+    .pos-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    .pos-ludovic {
+      background: rgba(237, 187, 0, 0.2);
+      color: var(--fcb-gold);
+      border: 1px solid rgba(237, 187, 0, 0.5);
+    }
+
+    .pos-dika {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .pts-cell {
+      font-weight: 900;
+      color: var(--fcb-gold);
+      font-size: 0.95rem;
+    }
+
+    .cup-tag {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-left: 6px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .cup-tag.ludovic {
+      background: rgba(237, 187, 0, 0.15);
+      color: var(--fcb-gold);
+    }
+
+    .cup-tag.dika {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+    }
+
+    /* Partits */
+    .matches-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+    }
+
+    .match-item {
+      background: rgba(10, 14, 39, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+
+    .match-item:hover {
+      border-color: rgba(237, 187, 0, 0.4);
+      background: rgba(10, 14, 39, 0.8);
+    }
+
+    .match-item.highlight-team {
+      border-color: var(--fcb-gold);
+      background: rgba(237, 187, 0, 0.12);
+    }
+
+    .match-meta {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding-bottom: 5px;
+      margin-bottom: 2px;
+    }
+
+    .court-badge {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .team-home {
+      text-align: right;
+      font-weight: 600;
+      font-size: 0.85rem;
+      line-height: 1.25;
+    }
+
+    .team-away {
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.85rem;
+      line-height: 1.25;
+    }
+
+    .winner-name {
+      color: var(--fcb-gold);
+      font-weight: 800;
+    }
+
+    .score-pill {
+      background: var(--fcb-card);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      min-width: 68px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    .score-pill.played {
+      background: linear-gradient(135deg, rgba(0, 77, 152, 0.5), rgba(165, 0, 68, 0.5));
+      border-color: rgba(237, 187, 0, 0.4);
+    }
+
+    /* Quadres Eliminatòries (Brackets) */
+    .bracket-section {
+      margin-bottom: 32px;
+    }
+
+    .cup-banner {
+      padding: 18px 22px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cup-banner.ludovic {
+      background: linear-gradient(135deg, #A50044 0%, #5c0026 100%);
+      border: 1px solid var(--fcb-gold);
+    }
+
+    .cup-banner.dika {
+      background: linear-gradient(135deg, #004D98 0%, #002b56 100%);
+      border: 1px solid #60a5fa;
+    }
+
+    .champion-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--fcb-gold);
+      padding: 8px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .round-col {
+      background: var(--fcb-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .round-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fcb-gold);
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Modal QR & Info */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--fcb-card);
+      border: 2px solid var(--fcb-gold);
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+
+    .legend-bar {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 40px;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="stripes"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="crest">FCB</div>
+        <div class="brand-title">
+          <h1>Torneig Nadal Handbol <span class="gold">Aleví</span></h1>
+          <div class="brand-subtitle">
+            <span class="live-pill"><span class="live-dot"></span> Resultats Oficials</span>
+            <span>📍 Ciutat Esportiva Joan Gamper · 4 Pistes</span>
+            <span id="last-updated-lbl"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="team-selector-wrap">
+          <select id="team-select" class="team-selector" onchange="onTeamSelect(this.value)">
+            <option value="">🔍 Busca el teu equip (Tots els equips)...</option>
+          </select>
+        </div>
+        <button class="btn-action" id="tv-mode-btn" onclick="toggleTVMode()" title="Rota automàticament les pantalles per a un monitor o TV">
+          📺 Mode TV
+        </button>
+        <button class="btn-action" onclick="openHowItWorks()">
+          ⚙️ Com s'actualitza des de l'Excel?
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="classificacio" onclick="switchTab('classificacio')">
+      📊 Classificacions (5 Grups)
+    </button>
+    <button class="tab-btn" data-tab="copes" onclick="switchTab('copes')">
+      🏆 Fase Final · Copes (Tarda)
+    </button>
+    <button class="tab-btn" data-tab="partits" onclick="switchTab('partits')">
+      🤾‍♂️ Tots els Partits i Pistes
+    </button>
+    <button class="tab-btn" data-tab="sorteig" onclick="switchTab('sorteig')">
+      🎁 Sorteig Samarreta FCB (15:15h)
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- Banner quan un pare/entrenador selecciona el seu equip -->
+    <div id="my-team-container" style="display: none;"></div>
+
+    <!-- VISTA 1: CLASSIFICACIONS -->
+    <section id="tab-classificacio" class="tab-section">
+      <div class="legend-bar">
+        <span><strong>Llegenda de classificació per a la tarda:</strong></span>
+        <span><span class="cup-tag ludovic">Copa Ludovic Fabregas</span> 1rs, 2ns i 4 millors 3rs (14 equips)</span>
+        <span><span class="cup-tag dika">Copa Dika Mem</span> Pitjor 3r, 4ts, 5ns i 6ns (16 equips)</span>
+        <span style="margin-left:auto;">💡 <em>Toca qualsevol equip per veure tots els seus partits</em></span>
+      </div>
+      <div id="standings-grid" class="groups-grid"></div>
+    </section>
+
+    <!-- VISTA 2: FASE FINAL COPES -->
+    <section id="tab-copes" class="tab-section" style="display: none;">
+      <div id="copes-container"></div>
+    </section>
+
+    <!-- VISTA 3: TOTS ELS PARTITS I PISTES -->
+    <section id="tab-partits" class="tab-section" style="display: none;">
+      <div class="groups-filter" id="matches-filter-bar"></div>
+      <div id="matches-container" class="groups-grid"></div>
+    </section>
+
+    <!-- VISTA 4: RULETA SORTEIG 15:15h -->
+    <section id="tab-sorteig" class="tab-section" style="display: none;">
+      <div class="card" style="max-width: 680px; margin: 0 auto; padding: 28px; text-align: center;">
+        <h2 style="font-size: 1.5rem; font-weight: 900; color: var(--fcb-gold); margin-bottom: 8px;">
+          🎁 Sorteig Oficial Torneig de Nadal FCB
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">
+          15:15h · Pista d'Handbol · Sorteig entre els clubs i jugadors participants
+        </p>
+        <div id="raffle-box" style="background: rgba(10,14,39,0.8); border: 2px solid var(--fcb-gold); border-radius: 16px; padding: 32px 20px; margin-bottom: 20px;">
+          <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.08em; margin-bottom: 8px;">
+            EQUIP / JUGADOR AFORTUNAT
+          </div>
+          <div id="raffle-winner" style="font-size: 2rem; font-weight: 900; color: #fff; min-height: 48px;">
+            Prem el botó per girar!
+          </div>
+        </div>
+        <button onclick="spinRaffle()" style="background: linear-gradient(135deg, var(--fcb-gold), #f59e0b); color: var(--fcb-navy); border: none; padding: 14px 32px; border-radius: 12px; font-size: 1.05rem; font-weight: 900; cursor: pointer; box-shadow: 0 6px 20px rgba(237, 187, 0, 0.35);">
+          🎲 Sortir Guanyador a l'Atzar
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL EXPLICACIÓ PEP -->
+  <div id="info-modal" class="modal-backdrop" onclick="if(event.target===this) closeHowItWorks()">
+    <div class="modal-card">
+      <h3 style="color: var(--fcb-gold); font-size: 1.2rem; margin-bottom: 12px;">
+        ⚡ Com funciona per a tu (Pep)?
+      </h3>
+      <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.55; text-align: left; margin-bottom: 14px;">
+        1. Aquesta pàgina web s'ha generat <strong>automàticament</strong> llegint el teu fitxer <code>Campionat Alevins.xlsx</code>.<br><br>
+        2. El dia del torneig, tu <strong>només entres els resultats al teu Excel</strong> com has fet sempre.<br><br>
+        3. Cada vegada que desis l'Excel, l'script <code>actualitzar_web.py</code> actualitza aquesta web a l'instant perquè tots els pares i entrenadors ho vegin des del mòbil amb un codi QR!
+      </p>
+      <button class="btn-action active" style="width: 100%; justify-content: center;" onclick="closeHowItWorks()">
+        Entesos!
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    FC Barcelona · Secció d'Handbol Formatiu · Dades sincronitzades directament des de <strong>Campionat Alevins.xlsx</strong>
+  </footer>
+
+  <script>
+    const DATA = {"updated_at": "21/11/2026 a les 19:45:51", "excel_source": "Campionat Alevins.xlsx", "groups": [{"id": "Grup A", "name": "Grup A · Dika Mem", "info": "08:45h - 10:45h · Ciutat Esportiva (Pistes Handbol, Bàsquet, Futsal)", "color": "#FF7043", "matches": [{"num": 1, "home": "Corazonistas Esplugues", "away": "H. Sant Joan Despí", "gh": 9, "ga": 6, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "08:45", "court": "Pista Handbol"}, {"num": 2, "home": "Corazonistas Esplugues", "away": "H. Castelldefels", "gh": 12, "ga": 8, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "08:45", "court": "Pista Bàsquet"}, {"num": 3, "home": "Corazonistas Esplugues", "away": "H. Sant Andreu", "gh": 11, "ga": 8, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "08:45", "court": "Pista Futsal"}, {"num": 4, "home": "Corazonistas Esplugues", "away": "H. Poblenou", "gh": 11, "ga": 7, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "09:15", "court": "Pista Handbol"}, {"num": 5, "home": "Corazonistas Esplugues", "away": "H. Bordils", "gh": 4, "ga": 11, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "09:15", "court": "Pista Bàsquet"}, {"num": 6, "home": "H. Sant Joan Despí", "away": "H. Castelldefels", "gh": 7, "ga": 7, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "09:15", "court": "Pista Futsal"}, {"num": 7, "home": "H. Sant Joan Despí", "away": "H. Sant Andreu", "gh": 8, "ga": 9, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "09:45", "court": "Pista Handbol"}, {"num": 8, "home": "H. Sant Joan Despí", "away": "H. Poblenou", "gh": 11, "ga": 5, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "09:45", "court": "Pista Bàsquet"}, {"num": 9, "home": "H. Sant Joan Despí", "away": "H. Bordils", "gh": 4, "ga": 14, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "09:45", "court": "Pista Futsal"}, {"num": 10, "home": "H. Castelldefels", "away": "H. Sant Andreu", "gh": 7, "ga": 12, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "10:15", "court": "Pista Handbol"}, {"num": 11, "home": "H. Castelldefels", "away": "H. Poblenou", "gh": 9, "ga": 5, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "10:15", "court": "Pista Bàsquet"}, {"num": 12, "home": "H. Castelldefels", "away": "H. Bordils", "gh": 3, "ga": 13, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "10:15", "court": "Pista Futsal"}, {"num": 13, "home": "H. Sant Andreu", "away": "H. Poblenou", "gh": 7, "ga": 6, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "10:45", "court": "Pista Handbol"}, {"num": 14, "home": "H. Sant Andreu", "away": "H. Bordils", "gh": 6, "ga": 13, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "10:45", "court": "Pista Bàsquet"}, {"num": 15, "home": "H. Poblenou", "away": "H. Bordils", "gh": 5, "ga": 15, "group": "Grup A · Dika Mem", "group_short": "Grup A", "time": "10:45", "court": "Pista Futsal"}], "standings": [{"pos": 1, "team": "H. Bordils", "pj": 5, "pg": 5, "pe": 0, "pp": 0, "gf": 66, "gc": 22, "dg": 44, "pts": 10, "cup": "Copa Ludovic Fabregas"}, {"pos": 2, "team": "Corazonistas Esplugues", "pj": 5, "pg": 4, "pe": 0, "pp": 1, "gf": 47, "gc": 40, "dg": 7, "pts": 8, "cup": "Copa Ludovic Fabregas"}, {"pos": 3, "team": "H. Sant Andreu", "pj": 5, "pg": 3, "pe": 0, "pp": 2, "gf": 42, "gc": 45, "dg": -3, "pts": 6, "cup": "Copa Dika Mem"}, {"pos": 4, "team": "H. Sant Joan Despí", "pj": 5, "pg": 1, "pe": 1, "pp": 3, "gf": 36, "gc": 44, "dg": -8, "pts": 3, "cup": "Copa Dika Mem"}, {"pos": 5, "team": "H. Castelldefels", "pj": 5, "pg": 1, "pe": 1, "pp": 3, "gf": 34, "gc": 49, "dg": -15, "pts": 3, "cup": "Copa Dika Mem"}, {"pos": 6, "team": "H. Poblenou", "pj": 5, "pg": 0, "pe": 0, "pp": 5, "gf": 28, "gc": 53, "dg": -25, "pts": 0, "cup": "Copa Dika Mem"}]}, {"id": "Grup B", "name": "Grup B · Blaž Janc", "info": "09:00h - 11:00h · Ciutat Esportiva (Pistes Handbol, Bàsquet, Futsal)", "color": "#66BB6A", "matches": [{"num": 1, "home": "H. Sant Llorenç", "away": "BM Barberà", "gh": 4, "ga": 12, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "09:00", "court": "Pista Handbol"}, {"num": 2, "home": "H. Sant Llorenç", "away": "Escola Pi del Xandri", "gh": 9, "ga": 7, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "09:00", "court": "Pista Bàsquet"}, {"num": 3, "home": "H. Sant Llorenç", "away": "H. Molins de Rei", "gh": 6, "ga": 10, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "09:00", "court": "Pista Futsal"}, {"num": 4, "home": "H. Sant Llorenç", "away": "Cooperativa Sant Boi", "gh": 9, "ga": 15, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "09:30", "court": "Pista Handbol"}, {"num": 5, "home": "H. Sant Llorenç", "away": "Creu Alta Sabadell", "gh": 3, "ga": 15, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "09:30", "court": "Pista Bàsquet"}, {"num": 6, "home": "BM Barberà", "away": "Escola Pi del Xandri", "gh": 10, "ga": 8, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "09:30", "court": "Pista Futsal"}, {"num": 7, "home": "BM Barberà", "away": "H. Molins de Rei", "gh": 10, "ga": 16, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "10:00", "court": "Pista Handbol"}, {"num": 8, "home": "BM Barberà", "away": "Cooperativa Sant Boi", "gh": 5, "ga": 8, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "10:00", "court": "Pista Bàsquet"}, {"num": 9, "home": "BM Barberà", "away": "Creu Alta Sabadell", "gh": 8, "ga": 7, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "10:00", "court": "Pista Futsal"}, {"num": 10, "home": "Escola Pi del Xandri", "away": "H. Molins de Rei", "gh": 8, "ga": 13, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "10:30", "court": "Pista Handbol"}, {"num": 11, "home": "Escola Pi del Xandri", "away": "Cooperativa Sant Boi", "gh": 1, "ga": 9, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "10:30", "court": "Pista Bàsquet"}, {"num": 12, "home": "Escola Pi del Xandri", "away": "Creu Alta Sabadell", "gh": 5, "ga": 14, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "10:30", "court": "Pista Futsal"}, {"num": 13, "home": "H. Molins de Rei", "away": "Cooperativa Sant Boi", "gh": 4, "ga": 6, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "11:00", "court": "Pista Handbol"}, {"num": 14, "home": "H. Molins de Rei", "away": "Creu Alta Sabadell", "gh": 8, "ga": 9, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "11:00", "court": "Pista Bàsquet"}, {"num": 15, "home": "Cooperativa Sant Boi", "away": "Creu Alta Sabadell", "gh": 10, "ga": 12, "group": "Grup B · Blaž Janc", "group_short": "Grup B", "time": "11:00", "court": "Pista Futsal"}], "standings": [{"pos": 1, "team": "Creu Alta Sabadell", "pj": 5, "pg": 4, "pe": 0, "pp": 1, "gf": 57, "gc": 34, "dg": 23, "pts": 8, "cup": "Copa Ludovic Fabregas"}, {"pos": 2, "team": "Cooperativa Sant Boi", "pj": 5, "pg": 4, "pe": 0, "pp": 1, "gf": 48, "gc": 31, "dg": 17, "pts": 8, "cup": "Copa Ludovic Fabregas"}, {"pos": 3, "team": "H. Molins de Rei", "pj": 5, "pg": 3, "pe": 0, "pp": 2, "gf": 51, "gc": 39, "dg": 12, "pts": 6, "cup": "Copa Ludovic Fabregas"}, {"pos": 4, "team": "BM Barberà", "pj": 5, "pg": 3, "pe": 0, "pp": 2, "gf": 45, "gc": 43, "dg": 2, "pts": 6, "cup": "Copa Dika Mem"}, {"pos": 5, "team": "H. Sant Llorenç", "pj": 5, "pg": 1, "pe": 0, "pp": 4, "gf": 31, "gc": 59, "dg": -28, "pts": 2, "cup": "Copa Dika Mem"}, {"pos": 6, "team": "Escola Pi del Xandri", "pj": 5, "pg": 0, "pe": 0, "pp": 5, "gf": 29, "gc": 55, "dg": -26, "pts": 0, "cup": "Copa Dika Mem"}]}, {"id": "Grup C", "name": "Grup C · Emil Nielsen", "info": "11:15h - 13:15h · Ciutat Esportiva (Pistes Handbol, Bàsquet, Futsal)", "color": "#42A5F5", "matches": [{"num": 1, "home": "Escola Lumen", "away": "H. Ribes", "gh": 5, "ga": 9, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "11:15", "court": "Pista Handbol"}, {"num": 2, "home": "Escola Lumen", "away": "H. Cardedeu", "gh": 4, "ga": 13, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "11:15", "court": "Pista Bàsquet"}, {"num": 3, "home": "Escola Lumen", "away": "UE Sarrià", "gh": 7, "ga": 10, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "11:15", "court": "Pista Futsal"}, {"num": 4, "home": "Escola Lumen", "away": "H. La Garriga", "gh": 5, "ga": 17, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "11:45", "court": "Pista Handbol"}, {"num": 5, "home": "Escola Lumen", "away": "H. Les Franqueses", "gh": 7, "ga": 8, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "11:45", "court": "Pista Bàsquet"}, {"num": 6, "home": "H. Ribes", "away": "H. Cardedeu", "gh": 6, "ga": 10, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "11:45", "court": "Pista Futsal"}, {"num": 7, "home": "H. Ribes", "away": "UE Sarrià", "gh": 7, "ga": 14, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "12:15", "court": "Pista Handbol"}, {"num": 8, "home": "H. Ribes", "away": "H. La Garriga", "gh": 8, "ga": 11, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "12:15", "court": "Pista Bàsquet"}, {"num": 9, "home": "H. Ribes", "away": "H. Les Franqueses", "gh": 7, "ga": 8, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "12:15", "court": "Pista Futsal"}, {"num": 10, "home": "H. Cardedeu", "away": "UE Sarrià", "gh": 7, "ga": 14, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "12:45", "court": "Pista Handbol"}, {"num": 11, "home": "H. Cardedeu", "away": "H. La Garriga", "gh": 10, "ga": 10, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "12:45", "court": "Pista Bàsquet"}, {"num": 12, "home": "H. Cardedeu", "away": "H. Les Franqueses", "gh": 8, "ga": 8, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "12:45", "court": "Pista Futsal"}, {"num": 13, "home": "UE Sarrià", "away": "H. La Garriga", "gh": 9, "ga": 6, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "13:15", "court": "Pista Handbol"}, {"num": 14, "home": "UE Sarrià", "away": "H. Les Franqueses", "gh": 10, "ga": 7, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "13:15", "court": "Pista Bàsquet"}, {"num": 15, "home": "H. La Garriga", "away": "H. Les Franqueses", "gh": 10, "ga": 7, "group": "Grup C · Emil Nielsen", "group_short": "Grup C", "time": "13:15", "court": "Pista Futsal"}], "standings": [{"pos": 1, "team": "UE Sarrià", "pj": 5, "pg": 5, "pe": 0, "pp": 0, "gf": 57, "gc": 34, "dg": 23, "pts": 10, "cup": "Copa Ludovic Fabregas"}, {"pos": 2, "team": "H. La Garriga", "pj": 5, "pg": 3, "pe": 1, "pp": 1, "gf": 54, "gc": 39, "dg": 15, "pts": 7, "cup": "Copa Ludovic Fabregas"}, {"pos": 3, "team": "H. Cardedeu", "pj": 5, "pg": 2, "pe": 2, "pp": 1, "gf": 48, "gc": 42, "dg": 6, "pts": 6, "cup": "Copa Ludovic Fabregas"}, {"pos": 4, "team": "H. Les Franqueses", "pj": 5, "pg": 2, "pe": 1, "pp": 2, "gf": 38, "gc": 42, "dg": -4, "pts": 5, "cup": "Copa Dika Mem"}, {"pos": 5, "team": "H. Ribes", "pj": 5, "pg": 1, "pe": 0, "pp": 4, "gf": 37, "gc": 48, "dg": -11, "pts": 2, "cup": "Copa Dika Mem"}, {"pos": 6, "team": "Escola Lumen", "pj": 5, "pg": 0, "pe": 0, "pp": 5, "gf": 28, "gc": 57, "dg": -29, "pts": 0, "cup": "Copa Dika Mem"}]}, {"id": "Grup D", "name": "Grup D · Luis Frade", "info": "11:30h - 13:30h · Ciutat Esportiva (Pistes Handbol, Bàsquet, Futsal)", "color": "#AB47BC", "matches": [{"num": 1, "home": "St. Esteve Palautordera", "away": "Escola Barça 1", "gh": 8, "ga": 7, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "11:30", "court": "Pista Handbol"}, {"num": 2, "home": "St. Esteve Palautordera", "away": "H. GEiEG", "gh": 9, "ga": 9, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "11:30", "court": "Pista Bàsquet"}, {"num": 3, "home": "St. Esteve Palautordera", "away": "H. Garbí", "gh": 14, "ga": 7, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "11:30", "court": "Pista Futsal"}, {"num": 4, "home": "St. Esteve Palautordera", "away": "H. Vilamajor", "gh": 11, "ga": 2, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "12:00", "court": "Pista Handbol"}, {"num": 5, "home": "St. Esteve Palautordera", "away": "H. Vendrell", "gh": 11, "ga": 0, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "12:00", "court": "Pista Bàsquet"}, {"num": 6, "home": "Escola Barça 1", "away": "H. GEiEG", "gh": 11, "ga": 8, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "12:00", "court": "Pista Futsal"}, {"num": 7, "home": "Escola Barça 1", "away": "H. Garbí", "gh": 11, "ga": 6, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "12:30", "court": "Pista Handbol"}, {"num": 8, "home": "Escola Barça 1", "away": "H. Vilamajor", "gh": 13, "ga": 6, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "12:30", "court": "Pista Bàsquet"}, {"num": 9, "home": "Escola Barça 1", "away": "H. Vendrell", "gh": 15, "ga": 4, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "12:30", "court": "Pista Futsal"}, {"num": 10, "home": "H. GEiEG", "away": "H. Garbí", "gh": 11, "ga": 6, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "13:00", "court": "Pista Handbol"}, {"num": 11, "home": "H. GEiEG", "away": "H. Vilamajor", "gh": 10, "ga": 6, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "13:00", "court": "Pista Bàsquet"}, {"num": 12, "home": "H. GEiEG", "away": "H. Vendrell", "gh": 13, "ga": 9, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "13:00", "court": "Pista Futsal"}, {"num": 13, "home": "H. Garbí", "away": "H. Vilamajor", "gh": 12, "ga": 3, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "13:30", "court": "Pista Handbol"}, {"num": 14, "home": "H. Garbí", "away": "H. Vendrell", "gh": 5, "ga": 8, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "13:30", "court": "Pista Bàsquet"}, {"num": 15, "home": "H. Vilamajor", "away": "H. Vendrell", "gh": 7, "ga": 11, "group": "Grup D · Luis Frade", "group_short": "Grup D", "time": "13:30", "court": "Pista Futsal"}], "standings": [{"pos": 1, "team": "St. Esteve Palautordera", "pj": 5, "pg": 4, "pe": 1, "pp": 0, "gf": 53, "gc": 25, "dg": 28, "pts": 9, "cup": "Copa Ludovic Fabregas"}, {"pos": 2, "team": "Escola Barça 1", "pj": 5, "pg": 4, "pe": 0, "pp": 1, "gf": 57, "gc": 32, "dg": 25, "pts": 8, "cup": "Copa Ludovic Fabregas"}, {"pos": 3, "team": "H. GEiEG", "pj": 5, "pg": 3, "pe": 1, "pp": 1, "gf": 51, "gc": 41, "dg": 10, "pts": 7, "cup": "Copa Ludovic Fabregas"}, {"pos": 4, "team": "H. Vendrell", "pj": 5, "pg": 2, "pe": 0, "pp": 3, "gf": 32, "gc": 51, "dg": -19, "pts": 4, "cup": "Copa Dika Mem"}, {"pos": 5, "team": "H. Garbí", "pj": 5, "pg": 1, "pe": 0, "pp": 4, "gf": 36, "gc": 47, "dg": -11, "pts": 2, "cup": "Copa Dika Mem"}, {"pos": 6, "team": "H. Vilamajor", "pj": 5, "pg": 0, "pe": 0, "pp": 5, "gf": 24, "gc": 57, "dg": -33, "pts": 0, "cup": "Copa Dika Mem"}]}, {"id": "Grup E", "name": "Grup E · N’Guessan", "info": "11:15h - 14:15h · Pavelló del Mig (St. Joan Despí) i Ciutat Esportiva", "color": "#78909C", "matches": [{"num": 1, "home": "(baixa darrera hora)) BM La Roca", "away": "H. Ègara", "gh": 0, "ga": 10, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "11:15", "court": "Pavelló St. Joan Despí"}, {"num": 2, "home": "(baixa darrera hora)) BM La Roca", "away": "Escola Barça 2", "gh": 0, "ga": 10, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "11:30", "court": "Pavelló St. Joan Despí"}, {"num": 3, "home": "(baixa darrera hora)) BM La Roca", "away": "H. Banyoles", "gh": 0, "ga": 10, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "11:45", "court": "Pavelló St. Joan Despí"}, {"num": 4, "home": "(baixa darrera hora)) BM La Roca", "away": "H. Montornès", "gh": 0, "ga": 10, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "12:00", "court": "Pavelló St. Joan Despí"}, {"num": 5, "home": "(baixa darrera hora)) BM La Roca", "away": "BCN Sants", "gh": 0, "ga": 10, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "12:15", "court": "Pavelló St. Joan Despí"}, {"num": 6, "home": "H. Ègara", "away": "Escola Barça 2", "gh": 14, "ga": 15, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "12:30", "court": "Pavelló St. Joan Despí"}, {"num": 7, "home": "H. Ègara", "away": "H. Banyoles", "gh": 6, "ga": 7, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "13:45", "court": "Pista Handbol"}, {"num": 8, "home": "H. Ègara", "away": "H. Montornès", "gh": 14, "ga": 7, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "13:45", "court": "Pista Bàsquet"}, {"num": 9, "home": "H. Ègara", "away": "BCN Sants", "gh": 8, "ga": 10, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "13:45", "court": "Pista Futsal"}, {"num": 10, "home": "Escola Barça 2", "away": "H. Banyoles", "gh": 14, "ga": 6, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "14:00", "court": "Pista Handbol"}, {"num": 11, "home": "Escola Barça 2", "away": "H. Montornès", "gh": 9, "ga": 5, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "14:00", "court": "Pista Bàsquet"}, {"num": 12, "home": "Escola Barça 2", "away": "BCN Sants", "gh": 9, "ga": 6, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "14:00", "court": "Pista Futsal"}, {"num": 13, "home": "H. Banyoles", "away": "H. Montornès", "gh": 11, "ga": 4, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "14:15", "court": "Pista Handbol"}, {"num": 14, "home": "H. Banyoles", "away": "BCN Sants", "gh": 8, "ga": 10, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "14:15", "court": "Pista Bàsquet"}, {"num": 15, "home": "H. Montornès", "away": "BCN Sants", "gh": 5, "ga": 10, "group": "Grup E · N’Guessan", "group_short": "Grup E", "time": "14:15", "court": "Pista Futsal"}], "standings": [{"pos": 1, "team": "Escola Barça 2", "pj": 5, "pg": 5, "pe": 0, "pp": 0, "gf": 57, "gc": 31, "dg": 26, "pts": 10, "cup": "Copa Ludovic Fabregas"}, {"pos": 2, "team": "BCN Sants", "pj": 5, "pg": 4, "pe": 0, "pp": 1, "gf": 46, "gc": 30, "dg": 16, "pts": 8, "cup": "Copa Ludovic Fabregas"}, {"pos": 3, "team": "H. Banyoles", "pj": 5, "pg": 3, "pe": 0, "pp": 2, "gf": 42, "gc": 34, "dg": 8, "pts": 6, "cup": "Copa Ludovic Fabregas"}, {"pos": 4, "team": "H. Ègara", "pj": 5, "pg": 2, "pe": 0, "pp": 3, "gf": 52, "gc": 39, "dg": 13, "pts": 4, "cup": "Copa Dika Mem"}, {"pos": 5, "team": "H. Montornès", "pj": 5, "pg": 1, "pe": 0, "pp": 4, "gf": 31, "gc": 44, "dg": -13, "pts": 2, "cup": "Copa Dika Mem"}, {"pos": 6, "team": "(baixa darrera hora)) BM La Roca", "pj": 5, "pg": 0, "pe": 0, "pp": 5, "gf": 0, "gc": 50, "dg": -50, "pts": 0, "cup": "Copa Dika Mem"}]}], "copa_ludovic": [{"cup": "Copa Ludovic Fabregas", "round": "1/8 de final", "code": "P1", "home": "UE Sarrià", "away": "H. Cardedeu", "gh": 14, "ga": 10, "winner": "UE Sarrià"}, {"cup": "Copa Ludovic Fabregas", "round": "1/8 de final", "code": "P2", "home": "BCN Sants", "away": "Corazonistas Esplugues", "gh": 9, "ga": 12, "winner": "Corazonistas Esplugues"}, {"cup": "Copa Ludovic Fabregas", "round": "1/8 de final", "code": "P3", "home": "Creu Alta Sabadell", "away": "H. Molins de Rei", "gh": 12, "ga": 9, "winner": "Creu Alta Sabadell"}, {"cup": "Copa Ludovic Fabregas", "round": "1/8 de final", "code": "P4", "home": "St. Esteve Palautordera", "away": "H. Banyoles", "gh": 15, "ga": 3, "winner": "St. Esteve Palautordera"}, {"cup": "Copa Ludovic Fabregas", "round": "1/8 de final", "code": "P5", "home": "Escola Barça 1", "away": "H. GEiEG", "gh": 10, "ga": 7, "winner": "Escola Barça 1"}, {"cup": "Copa Ludovic Fabregas", "round": "1/8 de final", "code": "P6", "home": "Cooperativa Sant Boi", "away": "H. La Garriga", "gh": 8, "ga": 6, "winner": "Cooperativa Sant Boi"}, {"cup": "Copa Ludovic Fabregas", "round": "Quarts de final", "code": "Q1", "home": "H. Bordils", "away": "Corazonistas Esplugues", "gh": 6, "ga": 13, "winner": "Corazonistas Esplugues"}, {"cup": "Copa Ludovic Fabregas", "round": "Quarts de final", "code": "Q2", "home": "UE Sarrià", "away": "Escola Barça 1", "gh": 6, "ga": 11, "winner": "Escola Barça 1"}, {"cup": "Copa Ludovic Fabregas", "round": "Quarts de final", "code": "Q3", "home": "St. Esteve Palautordera", "away": "Creu Alta Sabadell", "gh": 12, "ga": 10, "winner": "St. Esteve Palautordera"}, {"cup": "Copa Ludovic Fabregas", "round": "Quarts de final", "code": "Q4", "home": "Escola Barça 2", "away": "Cooperativa Sant Boi", "gh": 6, "ga": 7, "winner": "Cooperativa Sant Boi"}, {"cup": "Copa Ludovic Fabregas", "round": "Semifinal", "code": "SF1", "home": "Corazonistas Esplugues", "away": "Escola Barça 1", "gh": 8, "ga": 9, "winner": "Escola Barça 1"}, {"cup": "Copa Ludovic Fabregas", "round": "Semifinal", "code": "SF2", "home": "St. Esteve Palautordera", "away": "Cooperativa Sant Boi", "gh": 10, "ga": 12, "winner": "Cooperativa Sant Boi"}, {"cup": "Copa Ludovic Fabregas", "round": "3er vs 4rt", "code": "F2", "home": "Corazonistas Esplugues", "away": "St. Esteve Palautordera", "gh": 12, "ga": 8, "winner": "Corazonistas Esplugues"}, {"cup": "Copa Ludovic Fabregas", "round": "FINAL", "code": "F1", "home": "Escola Barça 1", "away": "Cooperativa Sant Boi", "gh": 13, "ga": 9, "winner": "Escola Barça 1"}], "copa_dika": [{"cup": "Copa Dika Mem", "round": "1/8 de final", "code": "P1", "home": "H. Sant Andreu", "away": "(baixa darrera hora)) BM La Roca", "gh": 10, "ga": 0, "winner": "H. Sant Andreu"}, {"cup": "Copa Dika Mem", "round": "1/8 de final", "code": "P2", "home": "H. Ribes", "away": "H. Garbí", "gh": 10, "ga": 7, "winner": "H. Ribes"}, {"cup": "Copa Dika Mem", "round": "1/8 de final", "code": "P3", "home": "H. Vendrell", "away": "H. Poblenou", "gh": 8, "ga": 6, "winner": "H. Vendrell"}, {"cup": "Copa Dika Mem", "round": "1/8 de final", "code": "P4", "home": "H. Ègara", "away": "Escola Pi del Xandri", "gh": 6, "ga": 4, "winner": "H. Ègara"}, {"cup": "Copa Dika Mem", "round": "1/8 de final", "code": "P5", "home": "H. Les Franqueses", "away": "Escola Lumen", "gh": 12, "ga": 5, "winner": "H. Les Franqueses"}, {"cup": "Copa Dika Mem", "round": "1/8 de final", "code": "P6", "home": "H. Sant Joan Despí", "away": "H. Sant Llorenç", "gh": 10, "ga": 5, "winner": "H. Sant Joan Despí"}, {"cup": "Copa Dika Mem", "round": "1/8 de final", "code": "P7", "home": "H. Castelldefels", "away": "H. Montornès", "gh": 12, "ga": 7, "winner": "H. Castelldefels"}, {"cup": "Copa Dika Mem", "round": "1/8 de final", "code": "P8", "home": "BM Barberà", "away": "H. Vilamajor", "gh": 8, "ga": 3, "winner": "BM Barberà"}, {"cup": "Copa Dika Mem", "round": "Quarts de final", "code": "QF1", "home": "H. Sant Andreu", "away": "H. Ribes", "gh": 10, "ga": 9, "winner": "H. Sant Andreu"}, {"cup": "Copa Dika Mem", "round": "Quarts de final", "code": "QF2", "home": "H. Vendrell", "away": "H. Ègara", "gh": 4, "ga": 5, "winner": "H. Ègara"}, {"cup": "Copa Dika Mem", "round": "Quarts de final", "code": "QF3", "home": "H. Les Franqueses", "away": "H. Sant Joan Despí", "gh": 8, "ga": 3, "winner": "H. Les Franqueses"}, {"cup": "Copa Dika Mem", "round": "Quarts de final", "code": "QF4", "home": "H. Castelldefels", "away": "BM Barberà", "gh": 8, "ga": 10, "winner": "BM Barberà"}, {"cup": "Copa Dika Mem", "round": "Semifinal", "code": "SF1", "home": "H. Sant Andreu", "away": "H. Ègara", "gh": 9, "ga": 11, "winner": "H. Ègara"}, {"cup": "Copa Dika Mem", "round": "Semifinal", "code": "SF2", "home": "H. Les Franqueses", "away": "BM Barberà", "gh": 12, "ga": 7, "winner": "H. Les Franqueses"}, {"cup": "Copa Dika Mem", "round": "FINAL", "code": "F1", "home": "H. Ègara", "away": "H. Les Franqueses", "gh": 6, "ga": 5, "winner": "H. Ègara"}], "teams": ["(baixa darrera hora)) BM La Roca", "BCN Sants", "BM Barberà", "Cooperativa Sant Boi", "Corazonistas Esplugues", "Creu Alta Sabadell", "Escola Barça 1", "Escola Barça 2", "Escola Lumen", "Escola Pi del Xandri", "H. Banyoles", "H. Bordils", "H. Cardedeu", "H. Castelldefels", "H. GEiEG", "H. Garbí", "H. La Garriga", "H. Les Franqueses", "H. Molins de Rei", "H. Montornès", "H. Poblenou", "H. Ribes", "H. Sant Andreu", "H. Sant Joan Despí", "H. Sant Llorenç", "H. Vendrell", "H. Vilamajor", "H. Ègara", "St. Esteve Palautordera", "UE Sarrià"]};
+
+    let selectedTeam = '';
+    let selectedGroupFilter = 'ALL';
+    let currentTab = 'classificacio';
+    let tvInterval = null;
+
+    function init() {
+      document.getElementById('last-updated-lbl').textContent = '🔄 Sincronitzat amb Excel';
+      populateTeamSelector();
+      renderStandings();
+      renderCopes();
+      renderMatchesFilter();
+      renderMatches();
+    }
+
+    function populateTeamSelector() {
+      const sel = document.getElementById('team-select');
+      DATA.teams.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        sel.appendChild(opt);
+      });
+    }
+
+    function onTeamSelect(team) {
+      selectedTeam = team;
+      document.getElementById('team-select').value = team;
+      renderMyTeamBanner();
+      renderStandings();
+      renderCopes();
+      renderMatches();
+      if (team) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderMyTeamBanner() {
+      const container = document.getElementById('my-team-container');
+      if (!selectedTeam) {
+        container.style.display = 'none';
+        container.innerHTML = '';
+        return;
+      }
+
+      // Find team standing & group
+      let teamStanding = null;
+      let teamGroup = null;
+      let groupMatches = [];
+      DATA.groups.forEach(g => {
+        g.standings.forEach(s => {
+          if (s.team === selectedTeam) {
+            teamStanding = s;
+            teamGroup = g;
+          }
+        });
+        g.matches.forEach(m => {
+          if (m.home === selectedTeam || m.away === selectedTeam) {
+            groupMatches.push(m);
+          }
+        });
+      });
+
+      // Find cup matches
+      let cupMatches = [];
+      [...DATA.copa_ludovic, ...DATA.copa_dika].forEach(m => {
+        if (m.home === selectedTeam || m.away === selectedTeam) {
+          cupMatches.push(m);
+        }
+      });
+
+      const matchCardsHtml = [
+        ...groupMatches.map(m => renderMatchRow(m, true)),
+        ...cupMatches.map(m => renderCupMatchRow(m))
+      ].join('');
+
+      container.style.display = 'block';
+      container.innerHTML = `
+        <div class="my-team-banner">
+          <div class="my-team-header">
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; color: #cbd5e1; font-weight: 700;">
+                SEGUIMENT EN DIRECTE DE L'EQUIP
+              </div>
+              <div class="my-team-title">
+                🤾‍♂️ ${selectedTeam}
+                <span class="cup-tag ${teamStanding && teamStanding.cup.includes('Ludovic') ? 'ludovic' : 'dika'}">
+                  ${teamStanding ? teamStanding.cup : ''}
+                </span>
+              </div>
+            </div>
+            <button class="btn-action" onclick="onTeamSelect('')">✕ Veure tots els equips</button>
+          </div>
+
+          ${teamStanding ? `
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="lbl">Grup</div>
+              <div class="val" style="font-size:1rem;">${teamGroup.name.split('·')[1] || teamGroup.name}</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Posició Grup</div>
+              <div class="val gold">${teamStanding.pos}è</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Punts</div>
+              <div class="val gold">${teamStanding.pts} pts</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Balanç (G-E-P)</div>
+              <div class="val">${teamStanding.pg}-${teamStanding.pe}-${teamStanding.pp}</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Gols (GF / GC)</div>
+              <div class="val">${teamStanding.gf} / ${teamStanding.gc} (${teamStanding.dg > 0 ? '+'+teamStanding.dg : teamStanding.dg})</div>
+            </div>
+          </div>
+          ` : ''}
+
+          <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; color: var(--fcb-gold); margin-bottom: 10px;">
+            📅 Tots els partits de ${selectedTeam} (${groupMatches.length} Fase Grups + ${cupMatches.length} Eliminatòries)
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px;">
+            ${matchCardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStandings() {
+      const grid = document.getElementById('standings-grid');
+      grid.innerHTML = DATA.groups.map(g => {
+        const rows = g.standings.map(s => {
+          const isLudovic = s.cup.includes('Ludovic');
+          const isSelected = s.team === selectedTeam;
+          return `
+            <tr class="${isSelected ? 'highlight-team' : ''}" onclick="onTeamSelect('${s.team.replace(/'/g, "\'")}')">
+              <td><span class="pos-badge ${isLudovic ? 'pos-ludovic' : 'pos-dika'}">${s.pos}</span></td>
+              <td class="team-col">
+                <strong>${s.team}</strong>
+                <span class="cup-tag ${isLudovic ? 'ludovic' : 'dika'}">${isLudovic ? 'C. Ludovic' : 'C. Dika Mem'}</span>
+              </td>
+              <td>${s.pj}</td>
+              <td>${s.pg}</td>
+              <td>${s.pe}</td>
+              <td>${s.pp}</td>
+              <td>${s.gf}:${s.gc}</td>
+              <td>${s.dg > 0 ? '+'+s.dg : s.dg}</td>
+              <td class="pts-cell">${s.pts}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h3><span class="group-dot" style="background:${g.color}"></span> ${g.name}</h3>
+              <span style="font-size:0.75rem; color:var(--text-muted);">6 equips</span>
+            </div>
+            <div class="card-sub">🕒 ${g.info}</div>
+            <div class="table-wrap">
+              <table class="standings">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th class="team-col">Equip</th>
+                    <th>PJ</th>
+                    <th>G</th>
+                    <th>E</th>
+                    <th>P</th>
+                    <th>Gols</th>
+                    <th>DG</th>
+                    <th>PTS</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMatchRow(m, showGroup = false) {
+      const played = m.gh !== null && m.ga !== null;
+      const homeWon = played && m.gh > m.ga;
+      const awayWon = played && m.ga > m.gh;
+      const isSelected = selectedTeam && (m.home === selectedTeam || m.away === selectedTeam);
+
+      return `
+        <div class="match-item ${isSelected ? 'highlight-team' : ''}">
+          <div class="match-meta">
+            <span>🕒 <strong>${m.time}h</strong> ${showGroup ? '· ' + m.group_short : '· Partit #' + m.num}</span>
+            <span class="court-badge">📍 ${m.court}</span>
+          </div>
+          <div class="team-home ${homeWon ? 'winner-name' : ''}">${m.home}</div>
+          <div class="score-pill ${played ? 'played' : ''}">
+            ${played ? `${m.gh} - ${m.ga}` : 'vs'}
+          </div>
+          <div class="team-away ${awayWon ? 'winner-name' : ''}">${m.away}</div>
+        </div>
+      `;
+    }
+
+    function renderCupMatchRow(m) {
+      const played = m.gh !== null && m.ga !== null;
+      const homeWon = played && m.gh > m.ga;
+      const awayWon = played && m.ga > m.gh;
+      const isSelected = selectedTeam && (m.home === selectedTeam || m.away === selectedTeam);
+
+      return `
+        <div class="match-item ${isSelected ? 'highlight-team' : ''}">
+          <div class="match-meta">
+            <span>🏆 <strong>${m.round}</strong> (${m.code})</span>
+            <span class="court-badge">${m.cup || ''}</span>
+          </div>
+          <div class="team-home ${homeWon ? 'winner-name' : ''}">${m.home}</div>
+          <div class="score-pill ${played ? 'played' : ''}">
+            ${played ? `${m.gh} - ${m.ga}` : 'vs'}
+          </div>
+          <div class="team-away ${awayWon ? 'winner-name' : ''}">${m.away}</div>
+        </div>
+      `;
+    }
+
+    function renderCopes() {
+      const container = document.getElementById('copes-container');
+
+      function buildBracketHtml(title, subtitle, matches, cssClass) {
+        const roundsOrder = [];
+        const byRound = {};
+        matches.forEach(m => {
+          if (!byRound[m.round]) {
+            byRound[m.round] = [];
+            roundsOrder.push(m.round);
+          }
+          byRound[m.round].push(m);
+        });
+
+        const finalMatch = matches.find(m => m.round.toUpperCase() === 'FINAL');
+        const champion = finalMatch && finalMatch.winner ? finalMatch.winner : 'En joc';
+
+        const colsHtml = roundsOrder.map(rName => {
+          const rMatches = byRound[rName];
+          return `
+            <div class="round-col">
+              <div class="round-title">
+                <span>${rName}</span>
+                <span>${rMatches.length} ${rMatches.length === 1 ? 'partit' : 'partits'}</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${rMatches.map(m => renderCupMatchRow(m)).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bracket-section">
+            <div class="cup-banner ${cssClass}">
+              <div>
+                <h2 style="font-size:1.35rem; font-weight:900; text-transform:uppercase;">🏆 ${title}</h2>
+                <div style="font-size:0.82rem; opacity:0.9; margin-top:2px;">${subtitle}</div>
+              </div>
+              <div class="champion-box">
+                <span style="font-size:1.4rem;">🥇</span>
+                <div>
+                  <div style="font-size:0.68rem; text-transform:uppercase; color:var(--fcb-gold); font-weight:700;">Campió ${title}</div>
+                  <div style="font-size:1rem; font-weight:900;">${champion}</div>
+                </div>
+              </div>
+            </div>
+            <div class="bracket-grid">${colsHtml}</div>
+          </div>
+        `;
+      }
+
+      container.innerHTML =
+        buildBracketHtml(
+          'Copa Ludovic Fabregas (Or)',
+          '14 Equips · 5 Primers + 5 Segons + 4 Millors Tercers de Grup (Els 2 millors 1rs passen directe a Quarts)',
+          DATA.copa_ludovic,
+          'ludovic'
+        ) +
+        buildBracketHtml(
+          'Copa Dika Mem (Plata)',
+          '16 Equips · Pitjor Tercer + 5 Quarts + 5 Cinquens + 5 Sisens de Grup',
+          DATA.copa_dika,
+          'dika'
+        );
+    }
+
+    function renderMatchesFilter() {
+      const bar = document.getElementById('matches-filter-bar');
+      const filters = [
+        { id: 'ALL', label: 'Tots els Grups (75 partits)' },
+        ...DATA.groups.map(g => ({ id: g.id, label: g.name }))
+      ];
+      bar.innerHTML = filters.map(f => `
+        <button class="chip ${selectedGroupFilter === f.id ? 'active' : ''}" onclick="setGroupFilter('${f.id}')">
+          ${f.label}
+        </button>
+      `).join('');
+    }
+
+    function setGroupFilter(fId) {
+      selectedGroupFilter = fId;
+      renderMatchesFilter();
+      renderMatches();
+    }
+
+    function renderMatches() {
+      const container = document.getElementById('matches-container');
+      const groupsToShow = selectedGroupFilter === 'ALL'
+        ? DATA.groups
+        : DATA.groups.filter(g => g.id === selectedGroupFilter);
+
+      container.innerHTML = groupsToShow.map(g => `
+        <div class="card">
+          <div class="card-header">
+            <h3><span class="group-dot" style="background:${g.color}"></span> Partits ${g.name}</h3>
+            <span style="font-size:0.75rem; color:var(--text-muted);">${g.matches.length} partits</span>
+          </div>
+          <div class="card-sub">🕒 ${g.info}</div>
+          <div class="matches-list">
+            ${g.matches.map(m => renderMatchRow(m, false)).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        sec.style.display = sec.id === 'tab-' + tabId ? 'block' : 'none';
+      });
+    }
+
+    function toggleTVMode() {
+      const btn = document.getElementById('tv-mode-btn');
+      if (tvInterval) {
+        clearInterval(tvInterval);
+        tvInterval = null;
+        btn.classList.remove('active');
+        btn.textContent = '📺 Mode TV';
+      } else {
+        btn.classList.add('active');
+        btn.textContent = '⏹️ Aturar Mode TV';
+        const tabs = ['classificacio', 'copes', 'partits'];
+        let i = 0;
+        tvInterval = setInterval(() => {
+          i = (i + 1) % tabs.length;
+          switchTab(tabs[i]);
+        }, 8000);
+      }
+    }
+
+    function spinRaffle() {
+      const el = document.getElementById('raffle-winner');
+      const validTeams = DATA.teams.filter(t => !t.toLowerCase().includes('baixa'));
+      let ticks = 0;
+      const timer = setInterval(() => {
+        const rand = validTeams[Math.floor(Math.random() * validTeams.length)];
+        el.textContent = rand;
+        el.style.color = ticks % 2 === 0 ? '#EDBB00' : '#ffffff';
+        ticks++;
+        if (ticks > 24) {
+          clearInterval(timer);
+          el.textContent = '🎉 ' + rand + ' 🎉';
+          el.style.color = '#EDBB00';
+        }
+      }, 75);
+    }
+
+    function openHowItWorks() {
+      document.getElementById('info-modal').classList.add('open');
+    }
+
+    function closeHowItWorks() {
+      document.getElementById('info-modal').classList.remove('open');
+    }
+
+    init();
+  </script>
+</body>
+</html>
