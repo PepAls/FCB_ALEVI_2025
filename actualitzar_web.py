@@ -192,7 +192,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Torneig de Nadal Handbol Aleví · FC Barcelona</title>
+  <title>Torneig de Nadal Handbol Aleví 2025 · FC Barcelona</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -897,7 +897,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="brand">
         <div class="crest">FCB</div>
         <div class="brand-title">
-          <h1>Torneig Nadal Handbol <span class="gold">Aleví</span></h1>
+          <h1>Torneig Nadal Handbol <span class="gold">Aleví 2025</span></h1>
           <div class="brand-subtitle">
             <span class="live-pill"><span class="live-dot"></span> Resultats Oficials</span>
             <span>📍 Ciutat Esportiva Joan Gamper · 4 Pistes</span>
@@ -967,7 +967,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <section id="tab-sorteig" class="tab-section" style="display: none;">
       <div class="card" style="max-width: 680px; margin: 0 auto; padding: 28px; text-align: center;">
         <h2 style="font-size: 1.5rem; font-weight: 900; color: var(--fcb-gold); margin-bottom: 8px;">
-          🎁 Sorteig Oficial Torneig de Nadal FCB
+          🎁 Sorteig Oficial Torneig de Nadal FCB 2025
         </h2>
         <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">
           15:15h · Pista d'Handbol · Sorteig entre els clubs i jugadors participants
